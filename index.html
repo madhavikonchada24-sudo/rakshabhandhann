@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Raksha Bandhan ❤️</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#fff3cd,#ffd6e7,#ffe8a3);
+overflow:hidden;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.page{
+position:absolute;
+width:100%;
+height:100%;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+transition:1s;
+}
+
+h1{
+font-size:45px;
+color:#d81b60;
+margin-bottom:15px;
+text-align:center;
+}
+
+h2{
+font-size:24px;
+color:#6d4c41;
+margin-bottom:20px;
+text-align:center;
+}
+
+button{
+padding:15px 35px;
+font-size:18px;
+border:none;
+border-radius:40px;
+cursor:pointer;
+background:#ff4081;
+color:white;
+transition:.4s;
+}
+
+button:hover{
+transform:scale(1.08);
+background:#e91e63;
+}
+
+#page2{
+display:none;
+background:linear-gradient(135deg,#fff5e6,#ffe6f2);
+}
+
+.envelope{
+position:relative;
+width:320px;
+height:220px;
+cursor:pointer;
+transition:0.5s;
+}
+
+.envelope:hover{
+transform:scale(1.05);
+}
+
+.base{
+position:absolute;
+width:320px;
+height:180px;
+background:#ffb74d;
+bottom:0;
+border-radius:0 0 12px 12px;
+}
+
+.flap{
+position:absolute;
+width:0;
+height:0;
+border-left:160px solid transparent;
+border-right:160px solid transparent;
+border-top:110px solid #fb8c00;
+top:0;
+transform-origin:top;
+transition:1s;
+z-index:3;
+}
+
+.letter{
+position:absolute;
+width:280px;
+height:160px;
+background:white;
+left:20px;
+top:45px;
+border-radius:10px;
+padding:15px;
+z-index:1;
+transition:1s;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:22px;
+color:#d81b60;
+font-weight:bold;
+}
+
+.open .flap{
+transform:rotateX(180deg);
+}
+
+.open .letter{
+top:-120px;
+}
+
+.floating{
+position:absolute;
+font-size:25px;
+animation:float 8s linear infinite;
+}
+
+@keyframes float{
+0%{
+transform:translateY(100vh);
+opacity:1;
+}
+100%{
+transform:translateY(-120px);
+opacity:0;
+}
+}
+
+#letterPage{
+display:none;
+position:absolute;
+width:100%;
+height:100%;
+background:#fffdf8;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+padding:20px;
+overflow:auto;
+}
+
+.paper{
+max-width:700px;
+background:white;
+padding:30px;
+border-radius:15px;
+box-shadow:0 0 20px rgba(0,0,0,.2);
+line-height:1.9;
+font-size:20px;
+color:#444;
+}
+
+.paper h2{
+color:#d81b60;
+margin-bottom:20px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="page1" class="page">
+
+<h1> Happy Raksha Bandhan Raa🖤✨</h1>
+
+<h2>Anayaaa ❤️</h2>
+
+<button onclick="showEnvelope()">
+Open My Letter 💌
+</button>
+
+</div>
+
+<div id="page2" class="page">
+
+<h1>💌 A Letter Just For You</h1>
+
+<div class="envelope" onclick="openLetter()" id="envelope">
+
+<div class="flap"></div>
+
+<div class="base"></div>
+
+<div class="letter">
+Click Me ❤️
+</div>
+
+</div>
+
+</div>
+
+<div id="letterPage">
+
+<div class="paper">
+
+<h2>Dear Brother ❤️</h2>
+<p>
+Of course, I can't forget one thing... you're also an expert at irritating me! 😄 Somehow, every conversation with you includes a little teasing, but that's what makes our bond so special and memorable.
+</p>
+
+<p>
+You may not be my own brother by blood, but you've earned a special place in my life.
+</p>
+
+<p>On this Raksha Bandhan, I just want to say thank you for being the amazing person you are. I pray that you always stay happy, healthy, successful, and keep smiling no matter what life brings.
+
+May our bond always remain strong, filled with laughter, endless teasing, and beautiful memories.</p>
+
+<p>
+On this Raksha Bandhan, I don't have an expensive gift for you.
+Instead, I made this little surprise with all my love.
+I hope it reminds you how special you are to me.
+</p>
+
+<p style="text-align:center;font-size:24px;color:#d81b60;">
+❤️ Happy Raksha Bandhan ❤️
+</p>
+
+<p style="text-align:right;font-weight:bold;">
+With Lots of Love,<br>
+Your Sister 💖
+</p>
+
+</div>
+
+</div>
+
+<script>
+
+function showEnvelope(){
+    document.getElementById("page1").style.display="none";
+    document.getElementById("page2").style.display="flex";
+}
+
+function openLetter(){
+
+    document.getElementById("envelope").classList.add("open");
+
+    setTimeout(function(){
+
+        document.getElementById("page2").style.display="none";
+        document.getElementById("letterPage").style.display="flex";
+
+    },1200);
+
+}
+
+for(let i=0;i<35;i++){
+
+    let heart=document.createElement("div");
+
+    heart.className="floating";
+
+    const emojis = ["❤️‍🩹", "🐼"];
+    heart.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+
+    heart.style.left=Math.random()*100+"vw";
+
+    heart.style.animationDuration=(5+Math.random()*5)+"s";
+
+    heart.style.animationDelay=Math.random()*5+"s";
+
+    heart.style.fontSize=(18+Math.random()*18)+"px";
+
+    document.body.appendChild(heart);
+
+}
+
+</script>
+
+</body>
+</html>
